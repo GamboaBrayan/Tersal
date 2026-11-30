@@ -44,7 +44,7 @@ const updatedAt = new Date().toLocaleDateString('es-PE', { year: 'numeric', mont
         <section class="space-y-2">
           <h3 class="text-lg font-bold text-gray-900">1.1 Datos Generales del Proveedor</h3>
           <p>
-            El presente sitio web es operado por <strong>{{ company.legal_name }}</strong> (en adelante, <strong>TERSAL</strong>), identificada con RUC N° <strong>{{ company.ruc }}</strong>, con domicilio en <strong>{{ company.address }}</strong>, teléfono +51 904830422 y correo de contacto <strong>{{ company.email }}</strong>. El acceso y uso de este portal implica la aceptación de los presentes Términos y Condiciones.
+            El presente sitio web es operado por <strong>{{ company.legal_name }}</strong> (en adelante, <strong>TERSAL</strong>), identificada con RUC N° <strong>{{ company.ruc }}</strong>, con domicilio en <strong>{{ company.address }}</strong>, teléfono <strong>+51 904830422</strong> y correo de contacto <strong>{{ company.email }}</strong>. El acceso y uso de este portal implica la aceptación de los presentes Términos y Condiciones.
           </p>
         </section>
 
@@ -104,7 +104,7 @@ const updatedAt = new Date().toLocaleDateString('es-PE', { year: 'numeric', mont
         <section class="space-y-2">
           <h3 class="text-lg font-bold text-gray-900">2.1 Identidad del Responsable</h3>
           <p>
-            En cumplimiento de la <strong>Ley N° 29733 — Ley de Protección de Datos Personales</strong> y su Reglamento aprobado mediante <strong>D.S. N° 003-2013-JUS</strong> (República del Perú), informamos que el titular y responsable del tratamiento de los datos personales recabados a través de este sitio web es <strong>{{ company.legal_name }}</strong>, con RUC N° <strong>{{ company.ruc }}</strong>, domicilio en <strong>{{ company.address }}</strong>, teléfono <strong>{{ company.phone }}</strong> y correo electrónico <strong>{{ company.email }}</strong>.
+            En cumplimiento de la <strong>Ley N° 29733 — Ley de Protección de Datos Personales</strong> y su Reglamento aprobado mediante <strong>D.S. N° 003-2013-JUS</strong> (República del Perú), informamos que el titular y responsable del tratamiento de los datos personales recabados a través de este sitio web es <strong>{{ company.legal_name }}</strong>, con RUC N° <strong>{{ company.ruc }}</strong>, domicilio en <strong>{{ company.address }}</strong>, teléfono <strong>+51 904830422</strong> y correo electrónico <strong>{{ company.email }}</strong>.
           </p>
         </section>
 
