@@ -42,7 +42,7 @@ const updatedAt = new Date().toLocaleDateString('es-PE', { year: 'numeric', mont
         <section class="space-y-2">
           <h3 class="text-lg font-bold text-gray-900">1.1 Datos Generales del Proveedor</h3>
           <p>
-            El presente sitio web es operado por <strong>{{ company.legal_name }}</strong> (en adelante, <strong>TERSAL</strong>), identificada con RUC N° <strong>{{ company.ruc }}</strong>, con domicilio en <strong>{{ company.address }}</strong>, teléfono <strong>{{ company.phone }}</strong> y correo de contacto <strong>{{ company.email }}</strong>. El acceso y uso de este portal implica la aceptación de los presentes Términos y Condiciones.
+            El presente sitio web es operado por <strong>{{ company.legal_name }}</strong> (en adelante, <strong>TERSAL</strong>), identificada con RUC N° <strong>{{ company.ruc }}</strong>, con domicilio en <strong>{{ company.address }}</strong>, teléfono +51 904830422 y correo de contacto <strong>{{ company.email }}</strong>. El acceso y uso de este portal implica la aceptación de los presentes Términos y Condiciones.
           </p>
         </section>
 
