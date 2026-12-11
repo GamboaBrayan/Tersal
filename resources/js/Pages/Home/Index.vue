@@ -372,7 +372,7 @@ onUnmounted(() => {
               
               <!-- Vehículos Disponibles (Extra Section) -->
               <div class="mt-2 sm:mt-10 flex flex-col items-start gap-1 sm:gap-4 scale-[0.8] sm:scale-100 origin-left">
-                <span class="text-white font-semibold text-xs sm:text-lg lg:text-xl drop-shadow-md">Más de 5,000 medidas disponibles.</span>
+                <span class="text-white font-semibold text-xs sm:text-lg lg:text-xl drop-shadow-md">Más de 2,500 medidas disponibles.</span>
                 <div class="flex items-center gap-6 sm:gap-8 lg:gap-12 mt-1 sm:mt-2">
                   <!-- AUTO -->
                   <Link href="/catalog?category_id[]=1" class="flex flex-col items-center gap-3 opacity-90 hover:opacity-100 transition-opacity cursor-pointer pointer-events-auto">
