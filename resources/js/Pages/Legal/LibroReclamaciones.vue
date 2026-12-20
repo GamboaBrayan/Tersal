@@ -40,11 +40,13 @@ const isSubmitted = ref(false);
 const isSubmitting = ref(false);
 const generatedId = ref('');
 const errorMessage = ref('');
+const fieldErrors = ref({});
 
 const submitForm = async () => {
   if (isSubmitting.value) return;
   isSubmitting.value = true;
   errorMessage.value = '';
+  fieldErrors.value = {};
   
   try {
     const response = await axios.post('/libro-reclamaciones', form.value);
@@ -54,7 +56,15 @@ const submitForm = async () => {
     }
   } catch (error) {
     console.error(error);
-    errorMessage.value = error.response?.data?.error || 'Ocurrió un error al enviar el formulario. Por favor, intenta nuevamente.';
+    if (error.response?.status === 422 && error.response?.data?.errors) {
+      fieldErrors.value = error.response.data.errors;
+      errorMessage.value = 'Por favor, corrige los campos marcados antes de enviar.';
+      setTimeout(() => {
+        document.querySelector('[data-error="true"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 50);
+    } else {
+      errorMessage.value = error.response?.data?.error || 'Ocurrió un error al enviar el formulario. Por favor, intenta nuevamente.';
+    }
   } finally {
     isSubmitting.value = false;
   }
@@ -225,7 +235,8 @@ const submitForm = async () => {
 
                 <div>
                   <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Teléfono / Celular <span class="text-red-500">*</span></label>
-                  <input type="tel" v-model="form.telefono" required placeholder="Ej: 987654321" class="w-full h-12 px-4 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-primary focus:border-primary text-gray-800 transition-colors">
+                  <input type="tel" v-model="form.telefono" @input="form.telefono = form.telefono.replace(/[^0-9+\-\s()]/g, '')" :data-error="!!fieldErrors.telefono" required placeholder="Ej: 987654321" class="w-full h-12 px-4 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-primary focus:border-primary text-gray-800 transition-colors">
+                  <p v-if="fieldErrors.telefono" class="text-red-500 text-xs mt-1">{{ fieldErrors.telefono[0] }}</p>
                 </div>
                 
                 <div class="md:col-span-2">
@@ -269,8 +280,9 @@ const submitForm = async () => {
                   <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Monto Reclamado (S/) <span class="text-red-500">*</span></label>
                   <div class="relative">
                     <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-bold">S/</span>
-                    <input type="number" step="0.01" v-model="form.monto_reclamado" required placeholder="0.00" class="w-full h-12 pl-10 pr-4 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-primary focus:border-primary text-gray-800 transition-colors">
+                    <input type="number" step="0.01" min="0" v-model="form.monto_reclamado" @keydown="['e', 'E', '+', '-'].includes($event.key) && $event.preventDefault()" :data-error="!!fieldErrors.monto_reclamado" required placeholder="0.00" class="w-full h-12 pl-10 pr-4 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-primary focus:border-primary text-gray-800 transition-colors">
                   </div>
+                  <p v-if="fieldErrors.monto_reclamado" class="text-red-500 text-xs mt-1">{{ fieldErrors.monto_reclamado[0] }}</p>
                 </div>
                 
                 <div class="md:col-span-2">
@@ -318,7 +330,12 @@ const submitForm = async () => {
                 
                 <div>
                   <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Detalle de lo sucedido <span class="text-red-500">*</span></label>
-                  <textarea v-model="form.detalle" rows="5" required placeholder="Explica detalladamente qué sucedió, fechas, lugares, personal involucrado..." class="w-full p-4 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-primary focus:border-primary text-gray-800 resize-none transition-colors"></textarea>
+                  <textarea v-model="form.detalle" rows="5" minlength="10" :data-error="!!fieldErrors.detalle" required placeholder="Explica detalladamente qué sucedió, fechas, lugares, personal involucrado..." class="w-full p-4 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-primary focus:border-primary text-gray-800 resize-none transition-colors"></textarea>
+                  <div class="flex justify-between items-center mt-1">
+                    <p v-if="fieldErrors.detalle" class="text-red-500 text-xs">{{ fieldErrors.detalle[0] }}</p>
+                    <p v-else-if="form.detalle.length > 0 && form.detalle.length < 10" class="text-amber-600 text-xs">Mínimo 10 caracteres ({{ form.detalle.length }}/10)</p>
+                    <span v-else></span>
+                  </div>
                   <p class="text-xs text-gray-400 mt-1 flex items-center gap-1"><Info class="w-3 h-3" /> Sé lo más específico posible para poder ayudarte mejor.</p>
                 </div>
                 
