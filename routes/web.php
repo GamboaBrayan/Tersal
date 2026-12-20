@@ -80,6 +80,20 @@ Route::prefix('api/vehicles')->middleware('throttle:30,1')->group(function () {
     Route::get('/trims', [VehicleSearchController::class, 'getTrims']);
 });
 
+Route::get('/api/deploy/migrate', function (\Illuminate\Http\Request $request) {
+    $secret = env('DEPLOY_SECRET');
+    if (!$secret || !hash_equals($secret, (string) $request->header('X-Deploy-Token'))) {
+        return response()->json(['ok' => false, 'message' => 'Unauthorized'], 403);
+    }
+
+    \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+
+    return response()->json([
+        'ok' => true,
+        'output' => trim(\Illuminate\Support\Facades\Artisan::output()),
+    ]);
+});
+
 Route::fallback([PageController::class, 'fallback']);
 
 
