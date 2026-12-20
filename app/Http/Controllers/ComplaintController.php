@@ -51,8 +51,8 @@ class ComplaintController extends Controller
             $clientName = $validated['nombres'] . ' ' . $validated['apellidos'];
             $subject = 'Nuevo Registro en Libro de Reclamaciones - ' . $generatedId;
 
-            // Encolar correo al administrador y con copia al cliente para evitar bloqueos SMTP
-            Mail::queue('emails.complaint', $validated, function ($message) use ($adminEmail, $clientEmail, $clientName, $subject) {
+            // Enviar correo al administrador y con copia al cliente de forma inmediata
+            Mail::send('emails.complaint', $validated, function ($message) use ($adminEmail, $clientEmail, $clientName, $subject) {
                 $message->to($adminEmail, 'Administración Tersal')
                         ->cc($clientEmail, $clientName)
                         ->subject($subject);
