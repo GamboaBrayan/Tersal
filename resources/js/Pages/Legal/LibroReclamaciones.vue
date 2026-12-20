@@ -42,6 +42,8 @@ const generatedId = ref('');
 const errorMessage = ref('');
 const fieldErrors = ref({});
 
+const printPage = () => window.print();
+
 const submitForm = async () => {
   if (isSubmitting.value) return;
   isSubmitting.value = true;
@@ -101,11 +103,11 @@ const submitForm = async () => {
             <p class="text-3xl font-black text-primary tracking-widest">{{ generatedId }}</p>
           </div>
           <p class="text-gray-600 mb-6 max-w-lg text-sm leading-relaxed">
-            Hemos recibido tu solicitud satisfactoriamente. Se ha enviado una copia íntegra a tu correo electrónico (<strong class="text-gray-900">{{ form.email }}</strong>). Conforme a la normativa de INDECOPI, nos pondremos en contacto contigo en un plazo máximo de 15 días hábiles.
+            Hemos recibido tu solicitud satisfactoriamente. Se ha enviado una copia íntegra a tu correo electrónico (<strong class="text-gray-900">{{ form.email }}</strong>) — revisa también tu carpeta de spam por si acaso. Conforme a la normativa de INDECOPI, nos pondremos en contacto contigo en un plazo máximo de 15 días hábiles.
           </p>
           
           <div class="flex flex-wrap items-center justify-center gap-4 mb-6 print:hidden">
-            <button @click="window.print()" class="px-5 py-2.5 bg-gray-900 text-white text-sm font-bold rounded-xl hover:bg-gray-800 transition-colors flex items-center gap-2">
+            <button @click="printPage" class="px-5 py-2.5 bg-gray-900 text-white text-sm font-bold rounded-xl hover:bg-gray-800 transition-colors flex items-center gap-2">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               Imprimir / Guardar Constancia
             </button>
@@ -367,7 +369,7 @@ const submitForm = async () => {
                 <div v-if="errorMessage" class="text-sm font-bold text-red-500 bg-red-50 px-4 py-2 rounded-lg w-full text-center sm:text-right">
                   {{ errorMessage }}
                 </div>
-                <button type="submit" :disabled="!form.acepta_privacidad || isSubmitting" class="w-full sm:w-auto px-6 py-2.5 border-2 border-action text-action bg-transparent font-bold text-sm uppercase tracking-wider rounded-xl hover:bg-action hover:text-white transition-all focus:outline-none focus:ring-4 focus:ring-red-500/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                <button type="submit" :disabled="!form.acepta_privacidad || isSubmitting" class="w-full sm:w-auto px-6 py-2.5 border-2 border-action text-action bg-transparent font-bold text-sm uppercase tracking-wider rounded-xl hover:bg-action hover:text-white transition-all focus:outline-none focus:ring-4 focus:ring-red-500/30 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
                   <span v-if="isSubmitting">Enviando...</span>
                   <span v-else>Enviar Formulario</span>
                   <Send v-if="!isSubmitting" class="w-5 h-5" />
